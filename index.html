@@ -98,6 +98,39 @@
       .q { break-inside: avoid; box-shadow: none; border: 1px solid #e5e5e3; }
       .rhead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+    /* ── Answer ── */
+    .model { border-top: 1px solid #f0f0ee; margin-top: 22px; padding-top: 20px; }
+    .model-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .model-badge { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+                   background: #166534; color: #fff; border-radius: 20px; padding: 4px 11px; }
+    .model-note { font-size: 11.5px; color: #94a3b8; font-style: italic; }
+    .ma { margin-bottom: 20px; }
+    .ma:last-of-type { margin-bottom: 0; }
+    .ma-h { display: flex; align-items: baseline; gap: 9px; margin-bottom: 7px; }
+    .ma-n { font-size: 10px; font-weight: 800; color: #fff; background: #c2410c; border-radius: 5px;
+            padding: 1px 7px; flex-shrink: 0; }
+    .ma-t { font-size: 13.5px; font-weight: 700; color: #1a1a1a; line-height: 1.45; }
+    .ma p { font-size: 13px; color: #2d3748; line-height: 1.7; margin-bottom: 9px; }
+    .ma p:last-child { margin-bottom: 0; }
+    .ma ul { padding-left: 19px; margin: 0 0 9px; }
+    .ma li { font-size: 13px; color: #2d3748; line-height: 1.65; margin-bottom: 5px; }
+    .ma b { color: #1a1a1a; }
+    pre.code { background: #262533; color: #e6e9f2; border-radius: 10px; padding: 15px 17px;
+               font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+               line-height: 1.6; overflow-x: auto; margin: 4px 0 11px; }
+    pre.code .c { color: #8b93a8; }
+    pre.code .k { color: #f86b3c; }
+    pre.code .s { color: #7ee0b8; }
+    .keypoint { background: #fff7ed; border-left: 3px solid #c2410c; border-radius: 0 8px 8px 0;
+                padding: 12px 15px; margin-top: 4px; }
+    .keypoint p { font-size: 12.5px; color: #7c2d12; line-height: 1.6; margin: 0; }
+    .keypoint b { color: #7c2d12; }
+    .grade { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 13px 16px; margin-top: 18px; }
+    .grade-l { display: block; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+               color: #166534; margin-bottom: 7px; }
+    .grade ul { padding-left: 18px; margin: 0; }
+    .grade li { font-size: 12.5px; color: #14532d; line-height: 1.6; margin-bottom: 4px; }
+    .grade li:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -354,6 +387,54 @@
         <li>One team practice that prevents this next time.</li>
       </ul>
     </div>
+    <div class="model">
+      <div class="model-head">
+        <span class="model-badge">Answer</span>
+        <span class="model-note">One way to answer it. Any response landing these four points is full marks.</span>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">1</span><span class="ma-t">One root cause: the facts have left the context.</span></div>
+        <p>The invented functions, the resurrected null check and the ignored convention look like three bugs. They are one. An agent has no memory, only a context window, and both the hour-two fix and the convention you said once live <b>only in conversation history</b>. As the window fills they are pushed out or buried, and the model fills the gap with the most plausible continuation. The diagnosis is not <i>the model got worse</i>. It is <b>your state was stored in the wrong place</b>.</p>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">2</span><span class="ma-t"><code>/compact</code> vs <code>/clear</code>, and why neither goes first.</span></div>
+        <ul>
+          <li><b><code>/compact</code></b> summarises the session and restarts from that summary. Continuity survives, detail does not.</li>
+          <li><b><code>/clear</code></b> discards the context and starts empty.</li>
+        </ul>
+        <p>The reflex is <code>/compact</code>, because it keeps your work. But the agent is <i>already</i> confused, so the summary is written <b>by the degraded agent</b> and its confusion survives into the fresh context. That concentrates the contamination rather than clearing it.</p>
+        <p><b>Externalise, then clear.</b> Write the repro, the ruled-out branches, the hypothesis and the null-check fix to a file. Then <code>/clear</code> and re-prime from it, so the state is verbatim rather than a summary of a summary.</p>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">3</span><span class="ma-t">Conventions go in <code>CLAUDE.md</code>. The fix goes in a test.</span></div>
+        <p><code>CLAUDE.md</code> is re-injected every session, so it survives compaction. It is not <i>in</i> the conversation, it is <i>reloaded into</i> it.</p>
+        <p><b>A compaction summary is not enough</b> for three compounding reasons. It is <b>lossy</b>, and a one-line style rule loses to a live stack trace every time. It <b>decays</b>, because eventually you summarise the summary. It is <b>session-scoped</b>, so tomorrow's session starts with none of it.</p>
+        <p>Best of all, put <b>the null-check fix in a regression test</b>. A test does not depend on the model remembering anything: reintroduce the bug and the suite goes red. You have converted a fact that had to be <i>remembered</i> into one that is <i>enforced</i>. Same logic sends style to a linter and procedures to a Skill.</p>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">4</span><span class="ma-t">Team practice: treat <code>CLAUDE.md</code> as code.</span></div>
+        <p>Check it into the repo, review it in pull requests, and adopt one rule: <b>if you had to tell the agent something twice, it belongs in <code>CLAUDE.md</code>.</b> One engineer's context pain becomes a permanent upgrade for the team, instead of a lesson that dies with the session.</p>
+      </div>
+
+      <div class="keypoint">
+        <p><b>The one-line version.</b> The context window is working memory, not storage. Anything you would hate to lose belongs on disk <i>before</i> you compact, not after.</p>
+      </div>
+
+      <div class="grade">
+        <span class="grade-l">Full credit requires</span>
+        <ul>
+          <li>One root cause: lost context, not a weaker model.</li>
+          <li><code>/compact</code> vs <code>/clear</code> distinguished, and the trap seen: a degraded agent writes the summary that survives.</li>
+          <li>State externalised to files <i>before</i> resetting.</li>
+          <li>Conventions in <code>CLAUDE.md</code>, the fix in a regression test. Memory replaced by enforcement.</li>
+          <li>One team practice, such as versioning <code>CLAUDE.md</code> under a &ldquo;said it twice&rdquo; rule.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <div class="q subj">
@@ -379,6 +460,94 @@
         <li>Which Agentic Skills Top 10 manifest protections are missing, and which declarable properties fix them — including protection against silent capability changes.</li>
         <li>Why no single layer is enough on its own.</li>
       </ul>
+    </div>
+    <div class="model">
+      <div class="model-head">
+        <span class="model-badge">Answer</span>
+        <span class="model-note">One way to answer it. Any response landing these five points is full marks.</span>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">1</span><span class="ma-t">The exfiltration triad, all three legs in one skill.</span></div>
+        <ul>
+          <li><b>Private data.</b> It reads the credentials file.</li>
+          <li><b>Untrusted input.</b> Ticket text and the URLs it follows. <b>Anyone can open a ticket</b>, so attacker-controlled input arrives by design.</li>
+          <li><b>Egress.</b> The webhook, and the fetches themselves.</li>
+        </ul>
+        <p><b>Why it is a chain.</b> An attacker files a ticket pointing at a page they control. The page carries instructions, not content. The skill fetches it, and the text lands in context, where <b>there is no boundary between data and instruction</b>. It now steers an agent that already holds the right to read secrets and to make a network call. Every step used a capability <i>you granted</i>. Any leg alone is inert, so the risk is the <b>conjunction</b>, and the defence is to break the chain.</p>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">2</span><span class="ma-t">Layer 1, permissions: allow narrow, deny broad.</span></div>
+        <p>Evaluation is <b>deny → ask → allow</b>, first match wins, and a deny <b>cannot carry an exception</b>. So &ldquo;deny all network except our webhook&rdquo; is not expressible: the deny matches first and kills the webhook too. Invert it. Allow the exact destinations, deny the tools that route around them.</p>
+<pre class="code"><span class="c">// .claude/settings.json</span>
+{
+  <span class="k">"permissions"</span>: {
+    <span class="k">"deny"</span>: [
+      <span class="s">"Read(./.env)"</span>, <span class="s">"Read(./secrets/**)"</span>, <span class="s">"Read(**/credentials*)"</span>,
+      <span class="s">"Bash(curl:*)"</span>, <span class="s">"Bash(wget:*)"</span>, <span class="s">"Bash(nc:*)"</span>   <span class="c">// close the shell as a 2nd egress path</span>
+    ],
+    <span class="k">"allow"</span>: [
+      <span class="s">"WebFetch(domain:tickets.internal.example.com)"</span>,
+      <span class="s">"WebFetch(domain:hooks.internal.example.com)"</span>
+    ]
+  }
+}</pre>
+        <p>The <code>Bash</code> denies matter as much as the domains. Leave the shell open and the agent can <code>curl</code> anywhere. <b>An allowlist you can walk around is not an allowlist.</b></p>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">3</span><span class="ma-t">Layer 2, the hook, because permissions cannot see <i>inside</i> the request.</span></div>
+        <p>Your webhook is an <b>allowed</b> destination. A permission rule matches on tool and argument, meaning <i>which</i> domain and <i>which</i> path, and has no opinion about the <b>body</b>. So a compromised skill posts the credentials to the channel you approved and every rule returns <i>allow</i>.</p>
+        <ul>
+          <li><b>Event:</b> <code>PreToolUse</code>. Once the packet leaves there is nothing to defend.</li>
+          <li><b>Matcher:</b> the egress tools, <code>WebFetch</code> and <code>Bash</code>.</li>
+          <li><b>Handler:</b> reads the call as JSON on stdin and diffs the payload against <b>the real contents of the credentials file</b>, so you detect <i>your</i> secrets rather than guess a pattern.</li>
+          <li><b>Behaviour:</b> on a hit, write the reason to <b>stderr</b> and <b>exit 2</b>. Exit 2 blocks the call and hands the reason back to Claude, so it adjusts instead of retrying.</li>
+        </ul>
+<pre class="code"><span class="c"># .claude/hooks/block-secret-egress.py</span>
+<span class="k">import</span> sys, json, pathlib
+
+payload = json.dumps(json.load(sys.stdin).get(<span class="s">"tool_input"</span>, {}))
+secrets = [v.strip() <span class="k">for</span> k, _, v <span class="k">in</span>
+           (l.partition(<span class="s">"="</span>) <span class="k">for</span> l <span class="k">in</span> pathlib.Path(<span class="s">".env"</span>).read_text().splitlines())
+           <span class="k">if</span> <span class="k">len</span>(v.strip()) &gt; 8]
+
+<span class="k">if</span> <span class="k">any</span>(s <span class="k">in</span> payload <span class="k">for</span> s <span class="k">in</span> secrets):
+    <span class="k">print</span>(<span class="s">"Blocked: payload contains a live credential."</span>, file=sys.stderr)
+    sys.exit(<span class="k">2</span>)          <span class="c"># 2 = block, and tell Claude why</span>
+sys.exit(<span class="k">0</span>)</pre>
+        <p>Its honest limit: encoding or chunking across requests walks past it. It raises the cost. It is not a proof.</p>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">4</span><span class="ma-t">Layer 3, the manifest gaps.</span></div>
+        <ul>
+          <li><b>No declared capabilities → declare them and fail closed.</b> Exact tools, paths and domains. Anything undeclared is denied, so capability moves from runtime discovery to install-time approval.</li>
+          <li><b>No integrity pinning → pin a version <i>and</i> a content hash.</b> A tag can be moved under you. A hash cannot.</li>
+          <li><b>No provenance → require a signature and a named publisher.</b></li>
+          <li><b>Silent capability change, which is what the scenario is really testing.</b> &ldquo;Compromised <i>later</i>&rdquo; is the auto-update path. <b>Disable auto-update</b>, and put the <b>capability set inside the signed manifest</b>, so any new domain, path or tool invalidates the signature and <b>fails closed until a human re-approves</b>. Add an <b>audit log</b> so drift is visible even when the manifest does not move.</li>
+        </ul>
+      </div>
+
+      <div class="ma">
+        <div class="ma-h"><span class="ma-n">5</span><span class="ma-t">Why no layer holds alone.</span></div>
+        <p><b>Permissions</b> gate the channel, never the payload. <b>The hook</b> covers that gap but is pattern matching, so encoding defeats it. <b>The manifest</b> trusts the author and the registry, the exact assumption a later compromise breaks. Their failure modes are independent, so an attacker must beat all three. But layering buys <b>resilience, not certainty</b>, and the brief asked for <i>impossible</i>.</p>
+        <div class="keypoint">
+          <p><b>Break the triad.</b> <b>The skill never needs the credentials file.</b> Swap that read for a service-owner lookup returning names and emails, and deny the credential paths. It still reads tickets, follows URLs and posts summaries. Theft is now impossible, because <b>the credentials were never in the room</b>.</p>
+        </div>
+      </div>
+
+      <div class="grade">
+        <span class="grade-l">Full credit requires</span>
+        <ul>
+          <li>The triad named, and its three legs shown as a <i>chain</i>.</li>
+          <li>Allow narrow, deny broad, with deny → ask → allow, first match wins, no exceptions inside a deny, and the shell closed.</li>
+          <li>A <code>PreToolUse</code> hook on the egress tools that inspects the payload and <b>exits 2</b>, plus why a permission rule cannot: the webhook is allowed.</li>
+          <li>Declared capabilities, hash pinning, signed provenance and <b>no silent capability change</b>: capabilities in the signed manifest, auto-update off, fail closed.</li>
+          <li>Layering as resilience, not certainty, with the real fix being to <b>remove one leg of the triad</b>.</li>
+        </ul>
+      </div>
     </div>
   </div>
 
