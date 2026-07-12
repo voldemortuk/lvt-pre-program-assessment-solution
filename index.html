@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-Program Assessment — Solutions · AI-Assisted Development Program (LVT)</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+      background: #f4f4f2;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em;
+            background: #eef0f4; color: #1e293b; border-radius: 4px; padding: 1px 5px; }
+
+    /* ══ COMPACT REPORT HEADER ══ */
+    .rhead { background: #262533; color: #f4f6fb; padding: 34px 40px 30px; }
+    .rhead-inner { max-width: 900px; margin: 0 auto; }
+    .cover-lockup { background: #fff; border-radius: 10px; padding: 10px 20px; display: inline-flex;
+                    align-items: center; gap: 18px; margin-bottom: 26px; }
+    .cover-lockup img.acc { height: 24px; width: auto; display: block; }
+    .cover-lockup .div { width: 1px; height: 27px; background: #dce2ee; }
+    .cover-lockup img.cli { height: 24px; width: auto; display: block; }
+    .rhead-h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: 40px; line-height: 1.18;
+                font-weight: 400; color: #f4f6fb; margin-bottom: 24px; }
+    @media (max-width: 700px) { .rhead-h1 { font-size: 30px; } .rhead { padding: 28px 22px; } }
+    .rhead-foot { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+    .cover-pill { display: inline-block; border: 1px solid rgba(244,246,251,0.28); border-radius: 30px;
+                  padding: 9px 20px; font-size: 11.5px; font-weight: 700; letter-spacing: .11em;
+                  text-transform: uppercase; color: #f4f6fb; white-space: nowrap; }
+    .cover-meta { display: flex; gap: 22px; flex-wrap: wrap; }
+    .cover-meta span { font-size: 12.5px; color: rgba(244,246,251,0.55); display: inline-flex; align-items: center; gap: 8px; }
+    .cover-meta i { width: 7px; height: 7px; border-radius: 50%; background: #f86b3c; display: inline-block; }
+
+    /* ══ LAYOUT ══ */
+    .container { max-width: 900px; margin: 0 auto; padding: 36px 24px 60px; }
+
+
+    .part { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+    .part h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; font-weight: 400; color: #1a1a1a; white-space: nowrap; }
+    .part::after { content: ''; flex: 1; height: 1px; background: #e0e0dd; }
+    .part-note { font-size: 12.5px; color: #64748b; margin-bottom: 22px; }
+
+    /* ══ QUESTION CARD ══ */
+    .q { background: #fff; border-radius: 14px; padding: 26px 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 20px; }
+    @media (max-width: 700px) { .q { padding: 20px 18px; } }
+    .q-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .q-num { font-size: 15px; font-weight: 800; color: #1a1a1a; }
+    .q-type { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+               background: #fff1ee; color: #c2410c; border-radius: 20px; padding: 3px 10px; }
+    .subj-type { background: #ede9fe; color: #6d28d9; }
+    .q-topic { font-size: 10.5px; color: #94a3b8; font-weight: 600; margin-left: auto; }
+    .q-stem { font-size: 14px; color: #2d3748; line-height: 1.65; margin-bottom: 18px; }
+
+    /* ── Options ── */
+    .opts { margin-bottom: 18px; }
+    .opt { display: grid; grid-template-columns: 26px 1fr 20px; gap: 10px; align-items: start;
+            border: 1px solid #ebebe8; border-radius: 10px; padding: 11px 13px; margin-bottom: 7px; background: #fcfcfb; }
+    .opt-l { font-size: 12px; font-weight: 800; color: #94a3b8; text-align: center; line-height: 1.5; }
+    .opt-t { font-size: 13px; color: #475569; line-height: 1.55; }
+    .opt-mark { font-size: 13px; font-weight: 800; color: #166534; text-align: center; line-height: 1.5; }
+    .opt.correct { background: #f0fdf4; border-color: #bbf7d0; }
+    .opt.correct .opt-l { color: #166534; }
+    .opt.correct .opt-t { color: #14532d; font-weight: 600; }
+
+    /* ── Answer block ── */
+    .ans { background: #f8f8f6; border-left: 3px solid #166534; border-radius: 0 10px 10px 0; padding: 15px 18px; }
+    .ans-head { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+    .ans-badge { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #166534; }
+    .ans-let { font-size: 15px; font-weight: 800; color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0;
+                border-radius: 6px; padding: 0 9px; }
+    .ans-why { font-size: 13px; color: #2d3748; line-height: 1.65; margin-bottom: 10px; }
+    .ans-wrong { font-size: 12.5px; color: #64748b; line-height: 1.6; }
+    .ans-wrong-l { color: #c2410c; font-weight: 700; }
+
+    /* ── Subjective ── */
+    .subj-title { font-family: 'DM Serif Display', Georgia, serif; font-size: 22px; font-weight: 400; color: #1a1a1a; margin-bottom: 16px; }
+    .subj-block { margin-bottom: 14px; }
+    .subj-lbl { display: block; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+                 color: #94a3b8; margin-bottom: 4px; }
+    .subj-block p { font-size: 13.5px; color: #2d3748; line-height: 1.65; }
+    .think { background: #f5f3ff; border-radius: 10px; padding: 15px 18px; margin-top: 16px; }
+    .think-lbl { display: block; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+                  color: #6d28d9; margin-bottom: 8px; }
+    .think ul { padding-left: 18px; }
+    .think li { font-size: 13px; color: #3730a3; line-height: 1.6; margin-bottom: 6px; }
+    .think li:last-child { margin-bottom: 0; }
+
+    .footer { text-align: center; font-size: 12px; color: #94a3b8; padding: 26px 24px 34px;
+               border-top: 1px solid #e5e5e3; background: #fff; }
+
+    @media print {
+      body { background: #fff; }
+      .q { break-inside: avoid; box-shadow: none; border: 1px solid #e5e5e3; }
+      .rhead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="rhead">
+  <div class="rhead-inner">
+    <div class="cover-lockup">
+      <img class="acc" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTE2IDQ2NiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTE5OTYuMSAxODYuMjA0QzIwMTcuMTMgMTQ3Ljg1IDIwNTcuOTYgMTI4LjA1NSAyMTE1LjQ5IDEyOC4wNTVWMTg1LjU4NUMyMTEwLjU0IDE4NC45NjcgMjEwNi4yMSAxODQuOTY3IDIxMDEuODggMTg0Ljk2N0MyMDM4LjE3IDE4NC45NjcgMTk5OC41NyAyMjMuOTM5IDE5OTguNTcgMjk1LjY5OFY0NTkuMDExSDE5MzkuMTlWMTMxLjE0OEgxOTk2LjFWMTg2LjIwNFoiIGZpbGw9IiMwNjJGN0UiLz4KICA8cGF0aCBkPSJNMTg3NS4yOCAyOTYuOTM1QzE4NzUuMjggMzAxLjg4NCAxODc0LjY2IDMwOS4zMDcgMTg3NC4wNSAzMTQuODc1SDE2MDguMDRDMTYxNS40NyAzNzIuNDA2IDE2NjEuODYgNDEwLjc1OSAxNzI2LjgyIDQxMC43NTlDMTc2NS4xNyA0MTAuNzU5IDE3OTcuMzQgMzk3Ljc2OSAxODIxLjQ2IDM3MS4xNjhMMTg1NC4yNSA0MDkuNTIyQzE4MjQuNTYgNDQ0LjE2NCAxNzc5LjQgNDYyLjcyMyAxNzI0Ljk2IDQ2Mi43MjNDMTYxOS4xOCA0NjIuNzIzIDE1NDguNjYgMzkyLjgyIDE1NDguNjYgMjk1LjA3OUMxNTQ4LjY2IDE5Ny45NTggMTYxOC41NiAxMjguMDU1IDE3MTMuMjEgMTI4LjA1NUMxODA3Ljg1IDEyOC4wNTUgMTg3NS4yOCAxOTYuMTAyIDE4NzUuMjggMjk2LjkzNVpNMTcxMy4yMSAxNzguMTYyQzE2NTYuMjkgMTc4LjE2MiAxNjE0LjIzIDIxNi41MTYgMTYwOC4wNCAyNzIuMTkxSDE4MTguMzdDMTgxMi4xOCAyMTcuMTM1IDE3NzAuNzQgMTc4LjE2MiAxNzEzLjIxIDE3OC4xNjJaIiBmaWxsPSIjMDYyRjdFIi8+CiAgPHBhdGggZD0iTTE0MjQuNzUgNDU5LjAwOVYwSDE0ODQuMTRWNDU5LjAwOUgxNDI0Ljc1WiIgZmlsbD0iIzA2MkY3RSIvPgogIDxwYXRoIGQ9Ik0xMzYwLjg0IDI5Ni45MzVDMTM2MC44NCAzMDEuODg0IDEzNjAuMjMgMzA5LjMwNyAxMzU5LjYxIDMxNC44NzVIMTA5My42MUMxMTAxLjAzIDM3Mi40MDYgMTE0Ny40MiA0MTAuNzU5IDEyMTIuMzggNDEwLjc1OUMxMjUwLjczIDQxMC43NTkgMTI4Mi45IDM5Ny43NjkgMTMwNy4wMyAzNzEuMTY4TDEzMzkuODEgNDA5LjUyMkMxMzEwLjEyIDQ0NC4xNjQgMTI2NC45NiA0NjIuNzIzIDEyMTAuNTIgNDYyLjcyM0MxMTA0Ljc0IDQ2Mi43MjMgMTAzNC4yMiAzOTIuODIgMTAzNC4yMiAyOTUuMDc5QzEwMzQuMjIgMTk3Ljk1OCAxMTA0LjEyIDEyOC4wNTUgMTE5OC43NyAxMjguMDU1QzEyOTMuNDIgMTI4LjA1NSAxMzYwLjg0IDE5Ni4xMDIgMTM2MC44NCAyOTYuOTM1Wk0xMTk4Ljc3IDE3OC4xNjJDMTE0MS44NiAxNzguMTYyIDEwOTkuNzkgMjE2LjUxNiAxMDkzLjYxIDI3Mi4xOTFIMTMwMy45M0MxMjk3Ljc1IDIxNy4xMzUgMTI1Ni4zIDE3OC4xNjIgMTE5OC43NyAxNzguMTYyWiIgZmlsbD0iIzA2MkY3RSIvPgogIDxwYXRoIGQ9Ik04NzcuNDE0IDQ2Mi43MjNDNzc2LjU4IDQ2Mi43MjMgNzA0LjIwMyAzOTIuODIgNzA0LjIwMyAyOTUuMDc5QzcwNC4yMDMgMTk3LjMzOSA3NzYuNTggMTI4LjA1NSA4NzcuNDE0IDEyOC4wNTVDOTM2LjE4MiAxMjguMDU1IDk4NS4wNTIgMTUyLjE4IDEwMTEuMDMgMTk3Ljk1OEw5NjUuODc1IDIyNy4wMzJDOTQ0Ljg0MiAxOTQuODY1IDkxMi42NzUgMTgwLjAxOCA4NzYuNzk1IDE4MC4wMThDODEyLjQ2IDE4MC4wMTggNzY0LjIwOCAyMjUuMTc2IDc2NC4yMDggMjk1LjA3OUM3NjQuMjA4IDM2Ni4yMiA4MTIuNDYgNDEwLjc1OSA4NzYuNzk1IDQxMC43NTlDOTEyLjY3NSA0MTAuNzU5IDk0NC44NDIgMzk1LjkxMyA5NjUuODc1IDM2My43NDVMMTAxMS4wMyAzOTIuMjAxQzk4NS4wNTIgNDM3Ljk3OCA5MzYuMTgyIDQ2Mi43MjMgODc3LjQxNCA0NjIuNzIzWiIgZmlsbD0iIzA2MkY3RSIvPgogIDxwYXRoIGQ9Ik01NDcuMzk4IDQ2Mi43MjNDNDQ2LjU2NSA0NjIuNzIzIDM3NC4xODggMzkyLjgyIDM3NC4xODggMjk1LjA3OUMzNzQuMTg4IDE5Ny4zMzkgNDQ2LjU2NSAxMjguMDU1IDU0Ny4zOTggMTI4LjA1NUM2MDYuMTY2IDEyOC4wNTUgNjU1LjAzNiAxNTIuMTggNjgxLjAxOCAxOTcuOTU4TDYzNS44NiAyMjcuMDMyQzYxNC44MjcgMTk0Ljg2NSA1ODIuNjU5IDE4MC4wMTggNTQ2Ljc4IDE4MC4wMThDNDgyLjQ0NCAxODAuMDE4IDQzNC4xOTMgMjI1LjE3NiA0MzQuMTkzIDI5NS4wNzlDNDM0LjE5MyAzNjYuMjIgNDgyLjQ0NCA0MTAuNzU5IDU0Ni43OCA0MTAuNzU5QzU4Mi42NTkgNDEwLjc1OSA2MTQuODI3IDM5NS45MTMgNjM1Ljg2IDM2My43NDVMNjgxLjAxOCAzOTIuMjAxQzY1NS4wMzYgNDM3Ljk3OCA2MDYuMTY2IDQ2Mi43MjMgNTQ3LjM5OCA0NjIuNzIzWiIgZmlsbD0iIzA2MkY3RSIvPgogIDxwYXRoIGQ9Ik0zMjkuNTA0IDMwMC44NjlDMzI5LjUwNCAzMzMuNDU0IDMxOS44NDEgMzY1LjMwNyAzMDEuNzM4IDM5Mi40QzI4My42MzUgNDE5LjQ5NCAyNTcuOTA0IDQ0MC42MSAyMjcuOCA0NTMuMDhDMTk3LjY5NSA0NjUuNTUgMTY0LjU2OSA0NjguODEyIDEzMi42MTEgNDYyLjQ1NUMxMDAuNjUyIDQ1Ni4wOTggNzEuMjk1OCA0NDAuNDA3IDQ4LjI1NDggNDE3LjM2NkMyNS4yMTM4IDM5NC4zMjUgOS41MjI3MyAzNjQuOTY5IDMuMTY1NzQgMzMzLjAxMUMtMy4xOTEyNSAzMDEuMDUyIDAuMDcxMzg1MiAyNjcuOTI2IDEyLjU0MTEgMjM3LjgyMUMyNS4wMTA4IDIwNy43MTcgNDYuMTI3NCAxODEuOTg2IDczLjIyMDcgMTYzLjg4M0MxMDAuMzE0IDE0NS43OCAxMzIuMTY3IDEzNi4xMTcgMTY0Ljc1MiAxMzYuMTE3VjE4Ni4zNjZDMTQyLjEwNSAxODYuMzY2IDExOS45NjcgMTkzLjA4MSAxMDEuMTM3IDIwNS42NjNDODIuMzA3NCAyMTguMjQ1IDY3LjYzMTIgMjM2LjEyOCA1OC45NjQ4IDI1Ny4wNTFDNTAuMjk4MyAyNzcuOTczIDQ4LjAzMDcgMzAwLjk5NiA1Mi40NDg5IDMyMy4yMDhDNTYuODY3IDM0NS40MTkgNjcuNzcyNCAzNjUuODIyIDgzLjc4NiAzODEuODM1Qzk5Ljc5OTUgMzk3Ljg0OSAxMjAuMjAyIDQwOC43NTQgMTQyLjQxNCA0MTMuMTcyQzE2NC42MjUgNDE3LjU5IDE4Ny42NDggNDE1LjMyMyAyMDguNTcxIDQwNi42NTZDMjI5LjQ5MyAzOTcuOTkgMjQ3LjM3NiAzODMuMzE0IDI1OS45NTggMzY0LjQ4NEMyNzIuNTQgMzQ1LjY1NCAyNzkuMjU1IDMyMy41MTYgMjc5LjI1NSAzMDAuODY5SDMyOS41MDRaIiBmaWxsPSIjMDYyRjdFIi8+CiAgPHBhdGggZD0iTTE5My4zOTEgMTM2LjExN0gzMjkuNTA2VjE4Ni42OTZIMTkzLjM5MVYxMzYuMTE3WiIgZmlsbD0iIzAwRDJFRSIvPgogIDxwYXRoIGQ9Ik0zMjkuNSAxNDUuNzg5VjI3NS4yMUgyNzguMTc4VjE0NS43ODlIMzI5LjVaIiBmaWxsPSIjMDBEMkVFIi8+CiAgPHBhdGggZD0iTTMyOS41IDMwMS4yNDJWNDYwLjQxNkgyNzguMTc4VjMwMS4yNDJIMzI5LjVaIiBmaWxsPSIjMDYyRjdFIi8+Cjwvc3ZnPgo=" alt="Acceler">
+      <span class="div"></span>
+      <img class="cli" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIMAAAA+CAYAAAAIyajNAAAB80lEQVR4nO2bUXKDMAxERSdXaS/Q+58t+elQOiUxLUbaXe37zUzsRM8rA2b5eP+8xzmWwednv//oOJnM+k1QvFVPgBBJESJyZEBa0eY5C1MyIKxIhDlcBpMM5jqWiDwZZrWKypUpnQoRTgazIVMGhXRQZK2Lk+EYLQTMlsHpgMWPejgZxrQRzzL05VdKV8jA1CrapEKEk8FsqJKBKR0U2f3/b9mzICLr0fvVRwgOU9kmOqQD1RNb7xn2QRbsMiyDWamWAbFVKB7TO0S1DAYIBBkQ0+EsdKkQgSEDEkhCpYMig1I6UKZCBI4MCCCIVAqSDErpQAmSDJW0vZzcYhnMCpoMFa3CqfAFmgymEEQZGDeS9KkQgSlDJr7y2IAqA1M6SKRCBK4MpoDuMsis6hkgy8DQKqRkQpYhC6mCngFdBuR0kJMIXYYs5Ar7HxhkQEwHSXkYZDBJWIZvJFf7X2CRAalVyErDIkMWsoU+ApMMCOkgLQuTDFlIF/wVM17Jn31D51Uxlknj3QfjPBtbGsRk8BmDIhBlGJGxd5BPgT1QZUBLhxZyoMqAQAsBtrDKkHmZ2UYKZBkQWkUbESKwZRiBcBNKCnQZXKhE0GUY4XSYCIMMLlQSDDKYJBRkcKuYBIsM7QuVAYsMI5wOE1CRIaLZDaIreAB7CzUKivZ9OAAAAABJRU5ErkJggg==" alt="LVT">
+    </div>
+    <h1 class="rhead-h1">Pre-Program Assessment<br>Solutions</h1>
+    <div class="rhead-foot">
+      <span class="cover-pill">AI-Assisted Development Program</span>
+      <div class="cover-meta">
+        <span><i></i>10 Multiple Choice</span>
+        <span><i></i>2 Subjective</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ══ PART A ══ -->
+  <div class="part"><h2>Part A · Multiple Choice</h2></div>
+  <p class="part-note">Questions 1 to 10. One correct answer each.</p>
+
+  <div class="q" id="q1">
+    <div class="q-head">
+      <span class="q-num">Question 1</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">Multi-agent review</span>
+    </div>
+    <p class="q-stem">A team sends the same endpoint diff to three review agents. Each runs in its own session, so none can see what the others found. The first reads the implementation line by line. The second reviews design quality. The third gets only the published contract and never sees the code.<br><br>Only the third agent reports an access control flaw. Why did it catch what the other two missed?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">It reads the implementation line by line and derives each helper again, which exposes the logic error directly.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">B</span><span class="opt-t">It sees only what the contract promises, never the code, so clean implementation cannot argue it out of the bug.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">It runs with elevated database privileges, so it queries another tenant's records and observes the leak directly.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">It rewrites the weakest assertions in the test suite until the failing case passes and the flaw appears.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">B</span></div>
+      <p class="ans-why">This is the <b>black box hat</b> in a multi-hat review. It never sees the implementation, so it cannot anchor to the author's intent, it cannot be reassured by clean code, and it cannot weaken a test to make it pass. It holds only the contract's promise — <i>every resource is scoped to an organization</i> — so it makes the one request that would break that promise. <b>Independence is the mechanism.</b></p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> describes the line-by-line reviewer, one of the two that missed the flaw. <b>C</b> invents a privilege escalation; this agent works from the contract and never touches a database. <b>D</b> describes weakening the test suite, which is a failure mode the setup prevents, not a way to find bugs.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q2">
+    <div class="q-head">
+      <span class="q-num">Question 2</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">Orchestration models</span>
+    </div>
+    <p class="q-stem">A team is choosing between two ways to run multiple agents on one problem.<br><br>In <b>model (i)</b>, a coordinator spins up focused helpers. Each finishes a task and reports the result back.<br>In <b>model (ii)</b>, peer agents share a task list, message each other directly, and coordinate themselves.<br><br>Which statement contrasts the two correctly?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">Model (ii) uses fewer tokens overall, because each peer summarizes its findings into one shared context.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">B</span><span class="opt-t">Model (i) suits work that needs discussion, because the coordinator relays messages between the helpers.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">Model (i) gives every helper one shared context window, while model (ii) isolates each peer completely.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">D</span><span class="opt-t">Model (ii) peers message each other directly, while model (i) helpers report only to the coordinator.</span><span class="opt-mark">✓</span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">D</span></div>
+      <p class="ans-why">The concept is <b>report-to-a-coordinator versus peer self-coordination</b>. Peers message each other and coordinate through a shared task list. Helpers under a coordinator report their result and never talk to each other. The peer model fits parallel work such as research or cross-layer changes.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> is backwards — peers cost <i>more</i> tokens, not fewer, because each one is a separate model instance. <b>B</b> is backwards — the peer model is the one for discussion. <b>C</b> is wrong twice: both models give every worker its own context window. Isolation is not the difference. Communication is.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q3">
+    <div class="q-head">
+      <span class="q-num">Question 3</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">Subagent configuration</span>
+    </div>
+    <p class="q-stem">A reviewer subagent launches at the right moments. But it keeps getting a vague brief, like <i>run a diff and find the changes</i>, instead of a list of files to check. Editing the description fixes the brief.<br><br>Besides deciding <i>when</i> a subagent launches, what else does its description control?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">It limits the tools the subagent can use, overriding any tool list elsewhere in the configuration file.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">B</span><span class="opt-t">It shapes the prompt the main agent writes when it delegates, so the wording steers the task.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">It picks the model that powers the subagent, so a lighter task can run on a cheaper model.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">It sets the color shown in the interface, which matters when several subagents run at the same time.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">B</span></div>
+      <p class="ans-why">Every subagent's <b>name</b> and <b>description</b> go into the main agent's system prompt. That is how the main agent knows the subagent exists. The description has a second job: when the main agent delegates, it uses the description to write the task prompt. A generic description produces a generic brief. Add <i>“you must tell the agent precisely which files to review”</i> and the main agent names the actual files. That is why editing the description fixed the handoff.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> is the <code>tools</code> field. <b>C</b> is the <code>model</code> field, set to sonnet, opus, haiku or inherit. <b>D</b> is the <code>color</code> field, a visual aid. Each names a real field and attaches it to the wrong mechanism.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q4">
+    <div class="q-head">
+      <span class="q-num">Question 4</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">Skill precedence</span>
+    </div>
+    <p class="q-stem">An engineer writes a personal skill named <code>frontend-review</code>. Later an admin pushes an enterprise managed skill with the same name and different instructions.<br><br>The engineer's next request matches that name. Which skill runs?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">Both skills load, and Claude merges their instructions into a single combined checklist for the request.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">B</span><span class="opt-t">The enterprise skill runs and shadows the personal one, because managed skills sit at the top.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">The personal skill runs, because a skill scoped to the user always beats one pushed centrally.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">Neither skill loads, and Claude Code asks you to resolve the name conflict in /agents first.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">B</span></div>
+      <p class="ans-why">Skill priority is fixed: <b>enterprise (managed settings) → personal → project → plugins</b>. A managed skill with the same name always shadows a personal one. Organizations get to enforce standards; individuals keep everything that does not collide. The fix is specific names — call it <code>frontend-review-jsmith</code>, not <code>review</code>.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> invents merging; same-named skills never merge. <b>C</b> flips the order — personal sits below enterprise. <b>D</b> invents a conflict prompt. The higher-priority skill just wins, silently.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q5">
+    <div class="q-head">
+      <span class="q-num">Question 5</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">Progressive disclosure</span>
+    </div>
+    <p class="q-stem">An engineer is writing a skill. The directory holds a <code>SKILL.md</code> file and a <code>scripts</code> folder. The script inside is tested, and it runs the same data transformation every time.<br><br>What should <code>SKILL.md</code> tell Claude to do with that script?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">Paste the script into SKILL.md, so the instructions and the executable logic always load together as one unit.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">B</span><span class="opt-t">Rewrite the script as prose inside SKILL.md, because a skill directory cannot execute any code on its own.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">C</span><span class="opt-t">Run the script instead of reading it, because execution keeps it out of context and only output costs tokens.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">Read the whole script into context first, so its logic and assumptions can be verified before it runs.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">C</span></div>
+      <p class="ans-why">The concept is <b>progressive disclosure</b>. A script runs without its contents entering the context window — only what it <i>prints</i> costs tokens. Say this explicitly, because Claude's default is to read a file before acting on it. Scripts win for environment checks and repeated transformations, where tested code beats code written fresh on every run.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> breaks progressive disclosure: SKILL.md loads in full when the skill activates, so keep it under ~500 lines and push detail into separate files. <b>B</b> is false — skill directories have a <code>scripts</code> folder for exactly this. <b>D</b> reverses the rule and spends context on the whole file for nothing.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q6">
+    <div class="q-head">
+      <span class="q-num">Question 6</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">The exfiltration triad</span>
+    </div>
+    <p class="q-stem">An engineer is about to install a third-party agent skill into a shared repository.<br><br>Which set of capabilities, all held by that <i>one</i> skill, is the most dangerous?</p>
+    <div class="opts">
+      <div class="opt correct"><span class="opt-l">A</span><span class="opt-t">Reading private data, taking in untrusted content, and sending data out to the network.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">B</span><span class="opt-t">Generating new code, running the existing test suite, and committing the result to the repository.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">Installing more plugins, updating itself silently, and writing records into a shared audit log.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">Using the network for lookups, writing files to disk, and requesting the graphics processor.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">A</span></div>
+      <p class="ans-why">The concept is the <b>exfiltration triad</b>: <b>read secrets · take in untrusted input · reach the network</b>. Hold all three and a skill can steal data, because untrusted text can tell it to read a secret and ship it out. Any one alone is fine — the risk lives in the combination. A skill runs with your agent's full privileges, so installing one means running someone else's code inside it.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>B</b> is ordinary agent work. <b>C</b> names real supply-chain risks, and silent self-update does appear elsewhere in the Agentic Skills Top 10, but this is not the triad. <b>D</b> is resource access, not the chain of secrets → untrusted input → network egress.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q7">
+    <div class="q-head">
+      <span class="q-num">Question 7</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">Permission evaluation</span>
+    </div>
+    <p class="q-stem">A team writes a <b>deny</b> rule in <code>settings.json</code> that blocks a whole command family. They also write an <b>allow</b> rule for one narrow subcommand from that same family.<br><br>A request matches both rules. Which one wins, and what decides it?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">The allow rule wins, because Claude Code ranks rules by how specific they are and takes the tightest.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">B</span><span class="opt-t">Neither rule applies, so Claude Code falls back to default mode and asks you to approve manually.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">C</span><span class="opt-t">The deny rule wins, because deny is checked first, the first match decides, and deny has no exceptions.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">The later rule wins, because Claude Code reads the file top to bottom and the final match overrides.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">C</span></div>
+      <p class="ans-why">Claude Code checks the lists in a fixed order — <b>deny → ask → allow</b>. The first match decides and evaluation stops there. Deny is checked before allow, so the broad deny hits first and blocks the action. A deny rule cannot carry an exception. So: <b>allow narrow, deny broad.</b> If you need an exception, rewrite the deny rule.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> describes specificity ranking — many firewalls work that way, Claude Code does not. Only list order matters. <b>B</b> describes what happens when nothing matches; here something does match, so no prompt appears. <b>D</b> says the last match wins. It is the first.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q8">
+    <div class="q-head">
+      <span class="q-num">Question 8</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">Hooks</span>
+    </div>
+    <p class="q-stem">A <code>PreToolUse</code> hook reads the proposed tool call as JSON on standard input. It inspects the command, writes a message to standard error, and exits with <b>code 2</b>.<br><br>What happens to the tool call, and who sees the message?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">The call proceeds normally, and the message goes quietly into a session log for an administrator to read.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">B</span><span class="opt-t">The call is blocked before it runs, and the message goes back to Claude as feedback to adjust.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">The session ends immediately as a safety measure, and the message is shown to the user, not Claude.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">The call is retried once with the same input, and the message is attached to that second attempt.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">B</span></div>
+      <p class="ans-why">A <code>PreToolUse</code> hook decides through its <b>exit code</b>. Exit 0 means proceed. <b>Exit 2 blocks the call before it runs</b>, and whatever the script wrote to stderr goes back to Claude as feedback — so Claude learns <i>why</i> it was refused and adjusts, instead of retrying blindly. Any other exit code is a non-blocking error: the user sees it and the action continues.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> describes exit 0, not exit 2. <b>C</b> confuses blocking one tool call with ending the session, and sends the message to the wrong place. <b>D</b> invents a retry; there is none. Note also that <b>silence does not approve</b> — exit 0 means no decision was made.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q9">
+    <div class="q-head">
+      <span class="q-num">Question 9</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">MCP context cost</span>
+    </div>
+    <p class="q-stem">A project connects six MCP servers. Each is harmless alone. Together their tool definitions take up about <b>14% of the context window</b> before anyone sends a message.<br><br>What does Claude Code do about this automatically?</p>
+    <div class="opts">
+      <div class="opt correct"><span class="opt-l">A</span><span class="opt-t">It switches to tool search mode and finds tools on demand, instead of holding every definition in context.</span><span class="opt-mark">✓</span></div>
+      <div class="opt"><span class="opt-l">B</span><span class="opt-t">Nothing happens automatically. The team has to disable servers with /mcp to get the space back.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">It drops the least used server's tools from context, until usage falls back under the threshold.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">D</span><span class="opt-t">It raises the context window limit for a while, absorbing the extra definitions until servers disconnect.</span><span class="opt-mark"></span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">A</span></div>
+      <p class="ans-why">Once MCP tool definitions pass <b>about 10%</b> of the context window, Claude Code switches to <b>tool search mode</b> — it finds the right tool on demand instead of holding every definition. This is less reliable than direct access, and the automatic switch does not remove the cost. Disable servers you are not using. Prefer a CLI equivalent, which adds no persistent tool definitions. Or use a Skill, where only the name and description stay in context until it matches.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>B</b> is wrong — something does happen at that threshold. <b>C</b> invents silent eviction; the <i>discovery mode</i> changes, not which servers stay connected. <b>D</b> invents an elastic context window. The window is fixed.</p>
+    </div>
+  </div>
+
+  <div class="q" id="q10">
+    <div class="q-head">
+      <span class="q-num">Question 10</span>
+      <span class="q-type">Single answer</span>
+      <span class="q-topic">MCP resources vs tools</span>
+    </div>
+    <p class="q-stem">A team exposes an internal wiki as a <code>read_wiki</code> tool. Every reference costs a full round trip: the model decides to call the tool, waits for the network, then continues reasoning.<br><br>They want typing <code>@architecture_doc</code> to pull the content in directly, with no tool call. Which MCP capability does this, and why can a tool not?</p>
+    <div class="opts">
+      <div class="opt"><span class="opt-l">A</span><span class="opt-t">A second MCP client running in parallel, which prefetches tool results before the model asks for them.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">B</span><span class="opt-t">A stateful WebSocket transport, which holds the connection open so each tool call resolves much faster.</span><span class="opt-mark"></span></div>
+      <div class="opt"><span class="opt-l">C</span><span class="opt-t">Prompts, because a server authored template fills in the wording before the model sees the request.</span><span class="opt-mark"></span></div>
+      <div class="opt correct"><span class="opt-l">D</span><span class="opt-t">Resources, because a direct or templated URI lets the host resolve and inject data into the prompt.</span><span class="opt-mark">✓</span></div>
+    </div>
+    <div class="ans">
+      <div class="ans-head"><span class="ans-badge">Correct answer</span><span class="ans-let">D</span></div>
+      <p class="ans-why"><b>Tools</b> need the whole message cycle: the model decides to call → the client sends a <code>CallToolRequest</code> → it waits for a <code>CallToolResult</code> → then it continues. <b>Resources skip that cycle.</b> A direct or templated URI resolves through a <code>ReadResourceRequest</code> / <code>ReadResourceResult</code> at the moment of mention, and the host drops the content straight into the outgoing prompt. No tool-use decision. No waiting on a model turn.</p>
+      <p class="ans-wrong"><b class="ans-wrong-l">Why the others fail.</b> <b>A</b> is not an MCP mechanism — two clients do not change how one tool call resolves. <b>B</b> speeds up the pipe, not the number of round trips. <b>C</b> is a different capability: prompts shape the request that gets sent, they do not inject reference content on mention.</p>
+    </div>
+  </div>
+
+  <!-- ══ PART B ══ -->
+  <div class="part" style="margin-top:40px;"><h2>Part B · Subjective</h2></div>
+  <p class="part-note">Answer both. Cover every point listed under <i>Think about</i>.</p>
+
+  <div class="q subj">
+    <div class="q-head">
+      <span class="q-num">Subjective 1</span>
+      <span class="q-type subj-type">Written answer</span>
+    </div>
+    <h3 class="subj-title">Recovering Under Token Pressure</h3>
+    <div class="subj-block">
+      <span class="subj-lbl">Scenario</span>
+      <p>You have spent hours in one session debugging a distributed cache issue. The context window is nearly full. The agent starts inventing functions. It reintroduces a null-check bug you already fixed. It ignores a coding convention you mentioned once, hours ago.</p>
+    </div>
+    <div class="subj-block">
+      <span class="subj-lbl">Task</span>
+      <p>Explain how you would recover, and how you would stop this from happening again.</p>
+    </div>
+    <div class="think">
+      <span class="think-lbl">Think about</span>
+      <ul>
+        <li>What <code>/compact</code> does, what <code>/clear</code> does, and which one fits here.</li>
+        <li>Why the logic regression and the style drift have the <i>same</i> root cause.</li>
+        <li>Where coding conventions belong so they survive compaction and new sessions — and why a compaction summary is not enough.</li>
+        <li>One team practice that prevents this next time.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q subj">
+    <div class="q-head">
+      <span class="q-num">Subjective 2</span>
+      <span class="q-type subj-type">Written answer</span>
+    </div>
+    <h3 class="subj-title">Defense in Depth Against a Trifecta-Class Skill</h3>
+    <div class="subj-block">
+      <span class="subj-lbl">Scenario</span>
+      <p>A community skill summarizes support tickets. It fetches the URLs a ticket references. It reads a local credentials file to identify service owners. It posts results to a webhook you configure. Keep the skill useful, but make credential theft impossible even if the skill is compromised later.</p>
+    </div>
+    <div class="subj-block">
+      <span class="subj-lbl">Task</span>
+      <p>Design a layered defense that does not depend on trusting the skill.</p>
+    </div>
+    <div class="think">
+      <span class="think-lbl">Think about</span>
+      <ul>
+        <li>Which risk category this is, and why its three conditions form an attack chain.</li>
+        <li>A permission rule that restricts network access, including how <b>deny</b> and <b>allow</b> are evaluated.</li>
+        <li>A hook that catches exfiltration a permission rule would miss. Name the <b>event</b>, the <b>handler</b>, and what it should do.</li>
+        <li>Which Agentic Skills Top 10 manifest protections are missing, and which declarable properties fix them — including protection against silent capability changes.</li>
+        <li>Why no single layer is enough on its own.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Pre-Program Assessment · Solutions — AI-Assisted Development Program for LVT · Acceler
+</div>
+
+</body>
+</html>
